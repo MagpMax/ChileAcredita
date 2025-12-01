@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>ChileAcredita - Buscador de Empresas Certificadas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ChileAcredita.cl - Buscador nacional de empresas certificadas en Chile. Encuentra empresas con certificaciones ISO, sellos verdes, sello mujer y más." />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Regla mínima para ocultar resultados al inicio -->
+  <style>
+    #resultados-wrapper {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- ===== HEADER ===== -->
+    <header>
+      <div class="container header-inner">
+        <a href="#" class="logo">
+          <div class="logo-icon">CL</div>
+          <div class="logo-text">
+            <div class="logo-title">ChileAcredita</div>
+            <div class="logo-subtitle">registro nacional de certificaciones</div>
+          </div>
+        </a>
+
+        <nav>
+          <a href="#" class="nav-link nav-link--active">Inicio</a>
+          <a href="#" class="nav-link">Certificaciones</a>
+          <a href="#" class="nav-link">Fuentes de datos</a>
+          <a href="#" class="nav-link">API</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== HERO / BUSCADOR FULL PAGE ===== -->
+    <main class="container">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-kicker">
+            <span class="hero-kicker-badge">Versión demo</span>
+            ChileAcredita.cl
+          </div>
+
+          <h1 class="hero-title">
+            El buscador de <span class="highlight">empresas certificadas</span>
+            de Chile.
+          </h1>
+
+          <p class="hero-subtitle">
+            Conecta con múltiples fuentes oficiales y privadas para mostrar las
+            certificaciones vigentes de una empresa: ISO, sello verde, sello mujer,
+            programas públicos y más. Todo en un solo lugar.
+          </p>
+
+          <ul class="hero-bullets">
+            <li>
+              <span class="bullet">🏛</span>
+              <div>Datos desde <strong>organismos públicos</strong> (registros de proveedores, programas de gobierno, etc.).</div>
+            </li>
+            <li>
+              <span class="bullet">📜</span>
+              <div>Cruce con <strong>organismos certificadores</strong> para validar vigencia de normas ISO.</div>
+            </li>
+            <li>
+              <span class="bullet">✅</span>
+              <div>Sellos especiales: <strong>sello verde</strong>, <strong>sello mujer</strong>, sostenibilidad y otros distintivos.</div>
+            </li>
+          </ul>
+
+          <!-- aviso seguridad -->
+          <div class="search-secure">
+            <span class="icon">🔒</span>
+            Consulta segura — datos encriptados
+          </div>
+
+          <!-- Buscador tipo Google -->
+          <form class="search-form" onsubmit="return false;">
+            <div class="search-card search-card--google">
+              <div class="search-card-inner">
+                <span class="search-icon-left">🔍</span>
+                <input
+                  type="text"
+                  class="field-input-main"
+                  placeholder='Buscar por RUT de la empresa (con puntos y guión)'
+                  name="query"
+                />
+              </div>
+            </div>
+
+            <button type="button" class="btn-search-main">
+              <span class="icon">🔍</span>
+              Buscar empresa
+            </button>
+          </form>
+
+          <div class="search-hints">
+            <span class="search-hints-badge">Ejemplo: 70.017.820-K</span>
+            <span class="search-hints-badge">Debe incluir puntos, guión y DV</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MAIN SECTION: FILTROS + RESULTADOS ===== -->
+      <!-- Envolvemos toda la zona de resultados en este wrapper que se oculta al inicio -->
+      <div id="resultados-wrapper">
+        <section class="main">
+          <div class="main-grid">
+            <!-- Panel lateral: filtros / tipos de certificación -->
+            <aside class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Certificaciones disponibles</div>
+                  <div class="panel-subtitle">
+                    Selecciona los tipos de certificado que quieres ver en los resultados.
+                  </div>
+                </div>
+              </div>
+
+              <div class="chip-group">
+                <div class="chip chip--primary">
+                  <span class="chip-dot chip-dot--iso"></span>
+                  Normas ISO
+                </div>
+                <div class="chip">
+                  <span class="chip-dot"></span>
+                  Sellos de gobierno
+                </div>
+                <div class="chip">
+                  <span class="chip-dot"></span>
+                  Sello verde / ambiental
+                </div>
+                <div class="chip">
+                  <span class="chip-dot"></span>
+                  Sello Empresa Mujer
+                </div>
+                <div class="chip">
+                  <span class="chip-dot"></span>
+                  Registro proveedor Estado
+                </div>
+              </div>
+
+              <ul class="cert-list">
+                <li class="cert-item">
+                  <div class="cert-item-main">
+                    <div class="cert-item-name">ISO 9001</div>
+                    <div class="cert-item-meta">
+                      <span>Sistema de gestión de calidad</span>
+                      <span>Enlace a organismos certificadores</span>
+                    </div>
+                  </div>
+                  <div class="cert-item-badge">
+                    <span class="dot"></span>
+                    En foco inicial
+                  </div>
+                </li>
+
+                <li class="cert-item">
+                  <div class="cert-item-main">
+                    <div class="cert-item-name">ISO 27001</div>
+                    <div class="cert-item-meta">
+                      <span>Seguridad de la información</span>
+                      <span>Integración con acreditadores</span>
+                    </div>
+                  </div>
+                  <div class="cert-item-badge">
+                    <span class="dot"></span>
+                    Alta demanda
+                  </div>
+                </li>
+
+                <li class="cert-item">
+                  <div class="cert-item-main">
+                    <div class="cert-item-name">Sello Empresa Mujer</div>
+                    <div class="cert-item-meta">
+                      <span>Programas de apoyo a liderazgos femeninos</span>
+                    </div>
+                  </div>
+                  <div class="cert-item-badge">
+                    <span class="dot"></span>
+                    Programas públicos
+                  </div>
+                </li>
+              </ul>
+            </aside>
+
+            <!-- Panel principal: resultados de empresas -->
+            <section class="panel">
+              <div class="results-header">
+                <div class="panel-title" id="results-title">Resultados</div>
+                <div class="results-actions">
+                  <button class="btn-ghost" type="button">
+                    Ordenar por vigencia
+                  </button>
+                  <button class="btn-ghost" type="button">
+                    Exportar listado
+                  </button>
+                </div>
+              </div>
+              <p class="results-info" id="results-info">
+                <!-- Este mensaje se reemplaza dinámicamente -->
+              </p>
+
+              <div class="company-list" id="company-list">
+                <!-- Aquí se insertan dinámicamente las tarjetas de empresas -->
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          © <span id="year"></span> ChileAcredita.cl — Plataforma de consulta de certificaciones
+          de empresas en Chile.
+        </div>
+        <div class="footer-links">
+          <span class="footer-link">Términos y condiciones</span>
+          <span class="footer-link">Política de privacidad</span>
+          <span class="footer-link">Integración para organismos</span>
+          <span class="footer-link">Contacto</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Script: año del footer + integración con backend Python -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const input = document.querySelector(".field-input-main");
+    const btn = document.querySelector(".btn-search-main");
+    const companyListEl = document.getElementById("company-list");
+    const resultsInfoEl = document.getElementById("results-info");
+    const resultsTitleEl = document.getElementById("results-title");
+    const resultadosWrapperEl = document.getElementById("resultados-wrapper");
+
+    // URL del backend (ajusta host/puerto si es necesario)
+    const BACKEND_URL = "http://localhost:8000/api/empresas/buscar";
+
+    function limpiarHtml(el) {
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    function mostrarResultados() {
+      resultadosWrapperEl.style.display = "block";
+    }
+
+    function ocultarResultados() {
+      resultadosWrapperEl.style.display = "none";
+    }
+
+    function crearTarjetaEmpresa(empresa, rutBusqueda) {
+      const article = document.createElement("article");
+      article.className = "company-card";
+
+      article.innerHTML = `
+        <div class="company-main">
+          <div class="company-name">${empresa.nombre}</div>
+          <div class="company-rut">
+            RUT buscado: ${rutBusqueda}
+          </div>
+
+          <div class="company-tags">
+            <span class="tag tag--success">
+              <span class="tag-dot tag-dot--green"></span>
+              Proveedor Mercado Público
+            </span>
+            <span class="tag">
+              <span class="tag-dot"></span>
+              Código interno: ${empresa.codigo}
+            </span>
+          </div>
+
+          <div class="company-actions">
+            <a class="company-link" href="https://proveedor.mercadopublico.cl/busqueda" target="_blank" rel="noopener">
+              <span class="icon">🔗</span>
+              Ver en Mercado Público
+            </a>
+          </div>
+        </div>
+
+        <div class="company-meta">
+          <div class="badge-score">
+            <span class="dot"></span>
+            Fuente de datos
+            <strong>Mercado Público</strong>
+          </div>
+
+          <div class="company-cert-summary">
+            <div><strong>Certificaciones registradas</strong></div>
+            <div>
+              (Próximamente) Integración con ISO, sello mujer, sello verde y otros registros.
+            </div>
+          </div>
+
+          <div class="company-cert-logos">
+            <span class="chip-cert">Código proveedor: ${empresa.codigo}</span>
+          </div>
+        </div>
+      `;
+
+      return article;
+    }
+
+    async function buscarProveedor() {
+      const rut = (input.value || "").trim();
+
+      if (!rut) {
+        alert("Ingresa un RUT de empresa para buscar (con puntos, guión y dígito verificador).");
+        return;
+      }
+
+      // mientras consulta, oculto resultados previos
+      ocultarResultados();
+      limpiarHtml(companyListEl);
+      resultsTitleEl.textContent = "Resultados";
+      resultsInfoEl.innerHTML = "Consultando backend de <strong>ChileAcredita</strong>...";
+
+      try {
+        const url = `${BACKEND_URL}?rut=${encodeURIComponent(rut)}`;
+        const resp = await fetch(url);
+
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({}));
+          resultsInfoEl.innerHTML = err.detail
+            ? `Error: ${err.detail}`
+            : `No fue posible obtener información (HTTP ${resp.status}).`;
+          // no mostramos la sección si no hay datos
+          ocultarResultados();
+          return;
+        }
+
+        const data = await resp.json();
+        // data = { rut_busqueda, cantidad, empresas: [{nombre, codigo}, ...] }
+
+        if (!data.empresas || !data.empresas.length) {
+          resultsInfoEl.innerHTML = `No se encontraron proveedores para el RUT <strong>${data.rut_busqueda}</strong>.`;
+          ocultarResultados();
+          return;
+        }
+
+        // hay resultados: mostramos sección, llenamos cards
+        limpiarHtml(companyListEl);
+        data.empresas.forEach((empresa) => {
+          const card = crearTarjetaEmpresa(empresa, data.rut_busqueda);
+          companyListEl.appendChild(card);
+        });
+
+        resultsInfoEl.innerHTML = `Se encontró <strong>${data.cantidad}</strong> proveedor(es) para el RUT <strong>${data.rut_busqueda}</strong>.`;
+        mostrarResultados();
+      } catch (err) {
+        console.error(err);
+        resultsInfoEl.innerHTML = "Ocurrió un error al consultar el backend de ChileAcredita.";
+        ocultarResultados();
+      }
+    }
+
+    // Click en botón
+    btn.addEventListener("click", buscarProveedor);
+
+    // Enter en el input
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        buscarProveedor();
+      }
+    });
+  </script>
+</body>
+</html>
